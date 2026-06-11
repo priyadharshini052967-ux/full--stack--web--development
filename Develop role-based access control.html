@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Role Based Access Control</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+            padding-top:100px;
+        }
+
+        .container{
+            width:300px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #result{
+            margin-top:20px;
+            color:green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>RBAC Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function login(){
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    const response = await fetch(
+        "http://localhost:3000/login",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                username,
+                password
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    if(data.token){
+
+        localStorage.setItem("token", data.token);
+
+        document.getElementById("result").innerHTML =
+            "Login Successful";
+
+        accessDashboard();
+
+    } else {
+
+        document.getElementById("result").innerHTML =
+            "Invalid Login";
+    }
+}
+
+async function accessDashboard(){
+
+    const token = localStorage.getItem("token");
+
+    // Try Admin Access
+    const adminResponse = await fetch(
+        "http://localhost:3000/admin",
+        {
+            headers:{
+                "Authorization":"Bearer " + token
+            }
+        }
+    );
+
+    // Try User Access
+    const userResponse = await fetch(
+        "http://localhost:3000/user",
+        {
+            headers:{
+                "Authorization":"Bearer " + token
+            }
+        }
+    );
+
+    if(adminResponse.status === 200){
+
+        const data = await adminResponse.json();
+
+        document.getElementById("result").innerHTML =
+            data.message;
+    }
+
+    else if(userResponse.status === 200){
+
+        const data = await userResponse.json();
+
+        document.getElementById("result").innerHTML =
+            data.message;
+    }
+
+    else{
+
+        document.getElementById("result").innerHTML =
+            "Access Denied";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cron Job Scheduler Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #log {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            min-height: 150px;
+            text-align: left;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cron Job Scheduling Demo</h1>
+
+    <button onclick="startScheduler()">
+        Start Scheduler
+    </button>
+
+    <button onclick="stopScheduler()">
+        Stop Scheduler
+    </button>
+
+    <div id="log">
+        Waiting for scheduled jobs...
+    </div>
+
+    <script>
+        let scheduler;
+
+        function addLog(message) {
+            const log = document.getElementById("log");
+            const time = new Date().toLocaleTimeString();
+
+            log.innerHTML += `<p>[${time}] ${message}</p>`;
+        }
+
+        function startScheduler() {
+            if (scheduler) return;
+
+            addLog("Scheduler started.");
+
+            // Run every 10 seconds
+            scheduler = setInterval(() => {
+                addLog("Cron job executed successfully.");
+            }, 10000);
+        }
+
+        function stopScheduler() {
+            clearInterval(scheduler);
+            scheduler = null;
+
+            addLog("Scheduler stopped.");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Deployment Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #232f3e;
+        }
+
+        .status {
+            font-size: 22px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: green;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AWS Deployment Dashboard</h1>
+
+    <div id="status" class="status">
+        Ready for Deployment
+    </div>
+
+    <button onclick="deployApp()">
+        Deploy Application
+    </button>
+</div>
+
+<script>
+function deployApp() {
+    const status = document.getElementById("status");
+
+    status.textContent = "Deploying to AWS...";
+
+    setTimeout(() => {
+        status.textContent = "Deployment Successful!";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

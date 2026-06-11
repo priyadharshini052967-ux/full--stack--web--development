@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking Application</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.balance{
+    font-size:30px;
+    color:#28a745;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.deposit-btn{
+    background:#28a745;
+}
+
+.withdraw-btn{
+    background:#dc3545;
+}
+
+.create-btn{
+    background:#007bff;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Banking Application</h1>
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+<input type="text"
+       id="customerName"
+       placeholder="Customer Name">
+
+<input type="number"
+       id="openingBalance"
+       placeholder="Opening Balance">
+
+<button class="create-btn"
+        onclick="createAccount()">
+Create Account
+</button>
+
+</div>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Account Number</h3>
+<p id="accountNumber">Not Created</p>
+</div>
+
+<div class="card">
+<h3>Current Balance</h3>
+<p class="balance" id="balance">₹0</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Transactions</h2>
+
+<input type="number"
+       id="amount"
+       placeholder="Enter Amount">
+
+<button class="deposit-btn"
+        onclick="depositMoney()">
+Deposit
+</button>
+
+<button class="withdraw-btn"
+        onclick="withdrawMoney()">
+Withdraw
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Transaction History</h2>
+
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Balance</th>
+</tr>
+</thead>
+
+<tbody id="transactionTable">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let account = null;
+
+function createAccount(){
+
+    const name =
+        document.getElementById("customerName").value;
+
+    const openingBalance =
+        Number(document.getElementById("openingBalance").value);
+
+    if(!name || openingBalance < 0){
+        alert("Enter valid details");
+        return;
+    }
+
+    account = {
+        name,
+        accountNumber:
+            "ACC" + Math.floor(Math.random()*100000),
+        balance: openingBalance,
+        transactions:[]
+    };
+
+    document.getElementById("accountNumber")
+        .textContent = account.accountNumber;
+
+    updateBalance();
+
+    alert("Account Created Successfully");
+}
+
+function depositMoney(){
+
+    if(!account){
+        alert("Create account first");
+        return;
+    }
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    if(amount <= 0){
+        alert("Invalid amount");
+        return;
+    }
+
+    account.balance += amount;
+
+    addTransaction("Deposit", amount);
+
+    updateBalance();
+}
+
+function withdrawMoney(){
+
+    if(!account){
+        alert("Create account first");
+        return;
+    }
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    if(amount <= 0){
+        alert("Invalid amount");
+        return;
+    }
+
+    if(amount > account.balance){
+        alert("Insufficient balance");
+        return;
+    }
+
+    account.balance -= amount;
+
+    addTransaction("Withdrawal", amount);
+
+    updateBalance();
+}
+
+function addTransaction(type, amount){
+
+    account.transactions.unshift({
+        date:new Date().toLocaleString(),
+        type,
+        amount,
+        balance:account.balance
+    });
+
+    renderTransactions();
+}
+
+function renderTransactions(){
+
+    const table =
+        document.getElementById("transactionTable");
+
+    table.innerHTML = "";
+
+    account.transactions.forEach(txn => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${txn.date}</td>
+            <td>${txn.type}</td>
+            <td>₹${txn.amount}</td>
+            <td>₹${txn.balance}</td>
+        </tr>
+        `;
+    });
+}
+
+function updateBalance(){
+
+    document.getElementById("balance")
+        .textContent =
+        "₹" + account.balance;
+
+    document.getElementById("amount").value = "";
+}
+
+</script>
+
+</body>
+</html>

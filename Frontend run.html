@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Routing Example</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    nav {
+      margin-bottom: 20px;
+    }
+
+    nav button {
+      padding: 10px 15px;
+      margin-right: 10px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      background: #0056b3;
+    }
+
+    .page {
+      padding: 20px;
+      background: #f4f4f4;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Frontend Routing Demo</h1>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="navigate('home')">Home</button>
+    <button onclick="navigate('about')">About</button>
+    <button onclick="navigate('contact')">Contact</button>
+  </nav>
+
+  <!-- Page Content -->
+  <div id="app" class="page"></div>
+
+  <script>
+    // Pages
+    const routes = {
+      home: `
+        <h2>Home Page</h2>
+        <p>Welcome to our website.</p>
+      `,
+
+      about: `
+        <h2>About Page</h2>
+        <p>This is the about section.</p>
+      `,
+
+      contact: `
+        <h2>Contact Page</h2>
+        <p>Email: contact@example.com</p>
+      `
+    };
+
+    // Navigate function
+    function navigate(page) {
+      document.getElementById("app").innerHTML = routes[page];
+    }
+
+    // Default page
+    navigate("home");
+  </script>
+
+</body>
+</html>

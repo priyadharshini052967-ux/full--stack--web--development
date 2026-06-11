@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Integration</title>
+</head>
+<body>
+
+    <h1>Firebase Integration Demo</h1>
+
+    <button onclick="saveData()">Save Data</button>
+
+    <p id="message"></p>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+
+        // Initialize Firestore
+        const db = getFirestore(app);
+
+        // Save Data Function
+        window.saveData = async function () {
+            try {
+                await addDoc(collection(db, "users"), {
+                    name: "Priya",
+                    email: "priya@example.com",
+                    createdAt: new Date()
+                });
+
+                document.getElementById("message").textContent =
+                    "Data saved successfully!";
+            } catch (error) {
+                document.getElementById("message").textContent =
+                    "Error: " + error.message;
+            }
+        };
+    </script>
+
+</body>
+</html>

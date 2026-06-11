@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Documentation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+    line-height:1.6;
+}
+
+header{
+    background:#1f2937;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    display:flex;
+}
+
+.sidebar{
+    width:250px;
+    background:#374151;
+    min-height:100vh;
+    padding:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin:15px 0;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+}
+
+.content{
+    flex:1;
+    padding:30px;
+    background:white;
+}
+
+.section{
+    margin-bottom:40px;
+}
+
+.section h2{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.code-block{
+    background:#111827;
+    color:#f9fafb;
+    padding:15px;
+    border-radius:5px;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table, th, td{
+    border:1px solid #ccc;
+}
+
+th, td{
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#1f2937;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Employee Management System Documentation</h1>
+    <p>Complete Project Documentation</p>
+</header>
+
+<div class="container">
+
+    <div class="sidebar">
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#database">Database</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#testing">Testing</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+
+        <section id="overview" class="section">
+            <h2>Project Overview</h2>
+            <p>
+                Employee Management System is a full stack
+                application used to manage employees,
+                departments, attendance, and reports.
+            </p>
+        </section>
+
+        <section id="requirements" class="section">
+            <h2>System Requirements</h2>
+
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology</th>
+                </tr>
+
+                <tr>
+                    <td>Frontend</td>
+                    <td>HTML, CSS, JavaScript</td>
+                </tr>
+
+                <tr>
+                    <td>Backend</td>
+                    <td>Node.js, Express</td>
+                </tr>
+
+                <tr>
+                    <td>Database</td>
+                    <td>MySQL</td>
+                </tr>
+            </table>
+
+        </section>
+
+        <section id="architecture" class="section">
+            <h2>Architecture</h2>
+
+            <div class="code-block">
+Frontend
+   |
+REST API
+   |
+Backend
+   |
+Database
+            </div>
+        </section>
+
+        <section id="database" class="section">
+            <h2>Database Schema</h2>
+
+            <div class="code-block">
+CREATE TABLE employees (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    department VARCHAR(100)
+);
+            </div>
+        </section>
+
+        <section id="api" class="section">
+            <h2>API Endpoints</h2>
+
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+
+                <tr>
+                    <td>GET</td>
+                    <td>/employees</td>
+                    <td>Get Employees</td>
+                </tr>
+
+                <tr>
+                    <td>POST</td>
+                    <td>/employees</td>
+                    <td>Create Employee</td>
+                </tr>
+
+                <tr>
+                    <td>PUT</td>
+                    <td>/employees/:id</td>
+                    <td>Update Employee</td>
+                </tr>
+
+                <tr>
+                    <td>DELETE</td>
+                    <td>/employees/:id</td>
+                    <td>Delete Employee</td>
+                </tr>
+
+            </table>
+        </section>
+
+        <section id="installation" class="section">
+            <h2>Installation</h2>
+
+            <div class="code-block">
+npm install
+npm start
+            </div>
+        </section>
+
+        <section id="testing" class="section">
+            <h2>Testing</h2>
+
+            <ul>
+                <li>Unit Testing</li>
+                <li>Integration Testing</li>
+                <li>API Testing</li>
+                <li>Performance Testing</li>
+            </ul>
+        </section>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Project Documentation</p>
+</footer>
+
+</body>
+</html>

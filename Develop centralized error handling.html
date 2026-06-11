@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .error-box {
+            display: none;
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #c62828;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Centralized Error Handling Demo</h2>
+
+    <button onclick="simulateError()">Generate Error</button>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <script>
+        function showError(message) {
+            const errorBox = document.getElementById("errorBox");
+            errorBox.textContent = message;
+            errorBox.style.display = "block";
+        }
+
+        function simulateError() {
+            try {
+                throw new Error("Something went wrong!");
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        // Global JavaScript Error Handler
+        window.onerror = function(message, source, lineno, colno, error) {
+            showError("Global Error: " + message);
+            return true;
+        };
+    </script>
+
+</body>
+</html>

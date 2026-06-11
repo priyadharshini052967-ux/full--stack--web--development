@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Software</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        .form-card{
+            background:#fff;
+            padding:20px;
+            border-radius:8px;
+            margin-bottom:20px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 15px;
+            border:none;
+            background:#007bff;
+            color:#fff;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:#fff;
+        }
+
+        .delete-btn{
+            background:red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Customer Relationship Management (CRM)</h1>
+
+    <div class="form-card">
+
+        <input type="text" id="customerName"
+               placeholder="Customer Name">
+
+        <input type="email" id="customerEmail"
+               placeholder="Customer Email">
+
+        <input type="text" id="customerPhone"
+               placeholder="Customer Phone">
+
+        <select id="customerStatus">
+            <option>Lead</option>
+            <option>Prospect</option>
+            <option>Customer</option>
+        </select>
+
+        <button onclick="addCustomer()">
+            Add Customer
+        </button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="customerTable">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+let customers = [];
+let customerId = 1;
+
+function addCustomer() {
+
+    const name =
+        document.getElementById("customerName").value;
+
+    const email =
+        document.getElementById("customerEmail").value;
+
+    const phone =
+        document.getElementById("customerPhone").value;
+
+    const status =
+        document.getElementById("customerStatus").value;
+
+    if(!name || !email || !phone){
+        alert("Please fill all fields");
+        return;
+    }
+
+    customers.push({
+        id: customerId++,
+        name,
+        email,
+        phone,
+        status
+    });
+
+    renderCustomers();
+
+    document.getElementById("customerName").value="";
+    document.getElementById("customerEmail").value="";
+    document.getElementById("customerPhone").value="";
+}
+
+function deleteCustomer(id){
+
+    customers =
+        customers.filter(customer => customer.id !== id);
+
+    renderCustomers();
+}
+
+function renderCustomers(){
+
+    const table =
+        document.getElementById("customerTable");
+
+    table.innerHTML = "";
+
+    customers.forEach(customer => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${customer.id}</td>
+            <td>${customer.name}</td>
+            <td>${customer.email}</td>
+            <td>${customer.phone}</td>
+            <td>${customer.status}</td>
+            <td>
+                <button
+                    class="delete-btn"
+                    onclick="deleteCustomer(${customer.id})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+</script>
+
+</body>
+</html>

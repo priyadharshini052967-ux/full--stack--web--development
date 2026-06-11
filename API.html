@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Integration</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #users {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .user-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Frontend API Integration</h1>
+
+  <div id="users"></div>
+
+  <script>
+    // API URL
+    const apiUrl = "https://jsonplaceholder.typicode.com/users";
+
+    // Fetch API Data
+    async function fetchUsers() {
+      try {
+        const response = await fetch(apiUrl);
+
+        const users = await response.json();
+
+        displayUsers(users);
+
+      } catch (error) {
+        console.log("Error fetching data:", error);
+      }
+    }
+
+    // Display Users
+    function displayUsers(users) {
+
+      const usersContainer =
+        document.getElementById("users");
+
+      users.forEach(user => {
+
+        const card = document.createElement("div");
+
+        card.classList.add("user-card");
+
+        card.innerHTML = `
+          <h3>${user.name}</h3>
+          <p>Email: ${user.email}</p>
+          <p>City: ${user.address.city}</p>
+        `;
+
+        usersContainer.appendChild(card);
+      });
+    }
+
+    // Load API Data
+    fetchUsers();
+  </script>
+
+</body>
+</html>

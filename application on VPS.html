@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPS Deployment Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: #f4f4f4;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .status {
+            font-size: 24px;
+            color: green;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Application Deployment</h1>
+
+    <p class="status" id="deployStatus">
+        Ready for Deployment
+    </p>
+
+    <button onclick="deployApp()">
+        Simulate Deployment
+    </button>
+</div>
+
+<script>
+function deployApp() {
+    const status = document.getElementById("deployStatus");
+
+    status.textContent = "Deploying Application...";
+
+    setTimeout(() => {
+        status.textContent = "Deployment Successful!";
+    }, 3000);
+}
+</script>
+
+</body>
+</html>

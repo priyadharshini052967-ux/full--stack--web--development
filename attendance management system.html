@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:20px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:#fff;
+            padding:20px;
+            border-radius:8px;
+            margin-bottom:20px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            padding:10px 15px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            color:white;
+        }
+
+        .add-btn{
+            background:#007bff;
+        }
+
+        .present-btn{
+            background:#28a745;
+        }
+
+        .absent-btn{
+            background:#dc3545;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        .present{
+            color:green;
+            font-weight:bold;
+        }
+
+        .absent{
+            color:red;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Attendance Management System</h1>
+
+    <div class="card">
+        <input type="text" id="studentName"
+               placeholder="Enter Student Name">
+
+        <button class="add-btn"
+                onclick="addStudent()">
+            Add Student
+        </button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="attendanceTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+
+let students = [];
+let studentId = 1;
+
+function addStudent() {
+
+    const name =
+        document.getElementById("studentName").value;
+
+    if(!name){
+        alert("Enter student name");
+        return;
+    }
+
+    students.push({
+        id: studentId++,
+        name,
+        status: "Not Marked"
+    });
+
+    renderStudents();
+
+    document.getElementById("studentName").value = "";
+}
+
+function markAttendance(id, status){
+
+    students = students.map(student => {
+        if(student.id === id){
+            student.status = status;
+        }
+        return student;
+    });
+
+    renderStudents();
+}
+
+function renderStudents(){
+
+    const table =
+        document.getElementById("attendanceTable");
+
+    table.innerHTML = "";
+
+    students.forEach(student => {
+
+        let statusClass = "";
+
+        if(student.status === "Present"){
+            statusClass = "present";
+        } else if(student.status === "Absent"){
+            statusClass = "absent";
+        }
+
+        table.innerHTML += `
+        <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td class="${statusClass}">
+                ${student.status}
+            </td>
+            <td>
+                <button class="present-btn"
+                    onclick="markAttendance(${student.id}, 'Present')">
+                    Present
+                </button>
+
+                <button class="absent-btn"
+                    onclick="markAttendance(${student.id}, 'Absent')">
+                    Absent
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+</script>
+
+</body>
+</html>

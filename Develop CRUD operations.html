@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Operations</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      padding:40px;
+    }
+
+    .container{
+      max-width:700px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#333;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    button{
+      padding:10px 20px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      margin-right:10px;
+    }
+
+    .add-btn{
+      background:green;
+      color:white;
+    }
+
+    .edit-btn{
+      background:orange;
+      color:white;
+    }
+
+    .delete-btn{
+      background:red;
+      color:white;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    table, th, td{
+      border:1px solid #ddd;
+    }
+
+    th, td{
+      padding:12px;
+      text-align:center;
+    }
+
+    th{
+      background:#333;
+      color:white;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>CRUD Operations</h1>
+
+  <input type="text" id="name" placeholder="Enter Name">
+  <input type="email" id="email" placeholder="Enter Email">
+
+  <button class="add-btn" onclick="addUser()">
+    Add User
+  </button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody id="userTable"></tbody>
+  </table>
+
+</div>
+
+<script>
+
+  let users = [];
+  let editIndex = -1;
+
+  function addUser(){
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+
+    if(name === "" || email === ""){
+      alert("Please fill all fields");
+      return;
+    }
+
+    if(editIndex === -1){
+
+      const user = {
+        id: users.length + 1,
+        name: name,
+        email: email
+      };
+
+      users.push(user);
+
+    } else {
+
+      users[editIndex].name = name;
+      users[editIndex].email = email;
+
+      editIndex = -1;
+    }
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+
+    displayUsers();
+  }
+
+  function displayUsers(){
+
+    const table = document.getElementById("userTable");
+
+    table.innerHTML = "";
+
+    users.forEach((user, index) => {
+
+      table.innerHTML += `
+        <tr>
+          <td>${user.id}</td>
+          <td>${user.name}</td>
+          <td>${user.email}</td>
+
+          <td>
+            <button class="edit-btn"
+              onclick="editUser(${index})">
+              Edit
+            </button>
+
+            <button class="delete-btn"
+              onclick="deleteUser(${index})">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `;
+
+    });
+  }
+
+  function editUser(index){
+
+    document.getElementById("name").value =
+      users[index].name;
+
+    document.getElementById("email").value =
+      users[index].email;
+
+    editIndex = index;
+  }
+
+  function deleteUser(index){
+
+    users.splice(index, 1);
+
+    displayUsers();
+  }
+
+</script>
+
+</body>
+</html>

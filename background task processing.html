@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Task Processing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #log {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 150px;
+            text-align: left;
+            background: #f8f8f8;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Background Task Processing Demo</h1>
+
+    <button onclick="startTask()">
+        Start Background Task
+    </button>
+
+    <p id="status">Idle</p>
+
+    <div id="log"></div>
+
+    <script>
+        function addLog(message) {
+            const log = document.getElementById("log");
+            const time = new Date().toLocaleTimeString();
+
+            log.innerHTML += `<p>[${time}] ${message}</p>`;
+        }
+
+        function startTask() {
+            document.getElementById("status").textContent =
+                "Background Task Running...";
+
+            addLog("Task started.");
+
+            let progress = 0;
+
+            const task = setInterval(() => {
+                progress += 20;
+
+                addLog(`Processing... ${progress}%`);
+
+                if (progress >= 100) {
+                    clearInterval(task);
+
+                    document.getElementById("status").textContent =
+                        "Task Completed";
+
+                    addLog("Task completed successfully.");
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>

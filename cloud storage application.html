@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Storage Application</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.upload-box{
+    border:2px dashed #007bff;
+    padding:40px;
+    text-align:center;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+input[type="file"]{
+    margin-top:15px;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Cloud Storage Application</h1>
+
+<div class="card">
+
+<div class="upload-box">
+    <h2>Select Files</h2>
+    <input type="file"
+           id="fileInput"
+           multiple>
+</div>
+
+<button onclick="uploadFiles()">
+    Upload Files
+</button>
+
+<table>
+
+<thead>
+<tr>
+<th>File Name</th>
+<th>Size (KB)</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="fileTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+function uploadFiles(){
+
+    const files =
+        document.getElementById("fileInput").files;
+
+    const table =
+        document.getElementById("fileTable");
+
+    table.innerHTML = "";
+
+    if(files.length === 0){
+        alert("Please select files");
+        return;
+    }
+
+    Array.from(files).forEach(file => {
+
+        const sizeKB =
+            (file.size / 1024).toFixed(2);
+
+        table.innerHTML += `
+        <tr>
+            <td>${file.name}</td>
+            <td>${sizeKB}</td>
+            <td>Uploaded ✓</td>
+        </tr>
+        `;
+    });
+
+    alert("Files uploaded successfully!");
+}
+
+</script>
+
+</body>
+</html>
